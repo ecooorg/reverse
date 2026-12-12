@@ -17,7 +17,7 @@ Single detailed plan (owner request 2026-12-12). Goal: self-directed automatic e
 ### A. Lab evidence (H3) - assistant
 | ID | Task | Exit condition |
 |---|---|---|
-| A1 | Observe the first lab proposal: ledger entries reach a multiple of 12 (next 36) with 2 of 3 targets saturated; drafting step runs; PR `lab-proposal/*` opens; nothing merged by code | proposal run id and PR number recorded in lab CHANGELOG |
+| A1 | Observe the first lab proposal: turn every 6 entries (lab 4.68) with 2 of 3 targets saturated; drafting step runs; PR `lab-proposal/*` opens; nothing merged by code | in progress: drafting ran at 36, 42, 54, 55; one form reached the verifier (`48992926787`, refused: baseline failed); lab 4.69-4.72 added retries with reasons, a registry precheck, a lag-tolerant turn and a clearer reference contract |
 | A2 | Assistant merges a proposal PR after a green verifier and CI (owner delegation 2026-12-12); verifies the new target runs in the next session | one new target accepted in the ledger |
 | A3 | Registry grows to at least 6 targets, each with accepted entries and recorded speedup | `by_target` in `status.json` |
 | A4 | 48 h of unattended conductor operation: no failure streak, no regression of accepted entries, budgets respected | `status.json` history, lab CHANGELOG |
@@ -25,10 +25,10 @@ Single detailed plan (owner request 2026-12-12). Goal: self-directed automatic e
 ### B. ACE (H4, then H5) - assistant, shadow only
 | ID | Task | Exit condition |
 |---|---|---|
-| B1 | At least 3 more conductor runs on a new family where experience changes the outcome (not only cost) | ledger entries, report in `experiments/reports/` |
-| B2 | Failure recovery drill: broken experiment, cancelled run, conductor stop and resume | recorded in ACE CHANGELOG |
-| B3 | Reuse boundary check against `prediction.py`, `planner.py`, `evidence.py` (read-only, field mapping) | `docs/` note in Cognitive_Lab |
-| B4 | H5 shadow comparison: Brier calibration of ACE against `outcome_predictor.py` on the H1 archive | measurable value; owner approval before any use |
+| B1 | At least 3 more conductor runs on a new family where experience changes the outcome (not only cost) | done (ACE 0.13): `fresh_v4` ladder learned 2+2+2 in runs `48989809946`, `48989987649`, `48990239637` (seq 7-9), later rungs from earlier runs' skills; empty ledger: 1 of 6 |
+| B2 | Failure recovery drill: broken experiment, cancelled run, conductor stop and resume | done (ACE 0.15-0.17): broken `48990136561` recorded nothing; stop `48990935601`, forced resume `48991215126`; finding: a cancel during the producer's last step is still recorded (re-verified, valid); finalizer now refuses producers that ended without success |
+| B3 | Reuse boundary check against `prediction.py`, `planner.py`, `evidence.py` (read-only, field mapping) | done: `Cognitive_Lab/docs/ACE_REUSE_BOUNDARY.md` (0.14) |
+| B4 | H5 shadow comparison: Brier calibration of ACE against `outcome_predictor.py` on the H1 archive | measured (ACE 0.14): 42 scored, Brier ACE 0.0961, predictor 0.1332, base 0.5489; 36 of 42 on one pair; no use proposed (owner approval needed) |
 ### C. Production monitoring (H0-H2) - assistant, continuous
 | ID | Task | Exit condition |
 |---|---|---|

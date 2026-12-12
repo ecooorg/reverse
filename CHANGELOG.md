@@ -1,3 +1,7 @@
+## 4.63 — Launch plan: ACE B1-B4 and lab A1 progress
+
+- Documentation only. `docs/EVOLUTION_LAUNCH_PLAN.md` and `NEXT.md` (H4, H5) record ACE 0.13-0.17 (B1 ladder runs, B2 drill and its finalizer finding, B3 reuse note, B4 Brier 0.0961 against 0.1332 on 42 attempts, shadow only) and lab 4.69-4.72 (proposal drafting reaches the verifier; no PR yet). The ROADMAP version index rows 4.7-4.21 are merged into one row (docs size budget). No code or setting changed; `evolution_enabled=false`.
+
 ## 4.62 — Owner answers for the launch plan
 
 - Documentation only. Owner answers of 2026-12-12 recorded in `docs/AETHER_TRACE_DECISIONS.md` and `docs/EVOLUTION_LAUNCH_PLAN.md`: A5 yes, assistant merges lab proposal PRs after a green verifier, lab cadence 6 entries and budget 192 (lab 4.68), C3 closed without reordering. C2 recorded from the attempt archive: exact-count E4 first at attempt 90 (`48855923817`), 36 attempts with it by attempt 136; wall-time E4 rejected in all 42 scored attempts. No code or setting changed; `evolution_enabled=false`.

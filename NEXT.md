@@ -100,8 +100,8 @@ Critical path to evolution is the lab (`Evolution_Lab`); ACE (`ecooorg/Cognitive
 | H1 | = AD-1: Self-Model snapshot as read-only deterministic JSON (`aether-self-model@1`), no LLM, shadow; also the contract ACE reads | prod, shadow | tests and exact-SHA green checks | done (4.57); 33 scored, 3 targets |
 | H2 | = EV-11 selection (≥ 20 scored in code, 33 at 4.57), ≥ 3 targets, `better_than_base`, owner agreed | prod | gate met | done (4.58, test lane only) |
 | H3 | Lab: LAB-P1 remainder (candidate isolation), LAB-P2 (target registry, 11-step cycle), real evolution publication through branch and PR | `Evolution_Lab` | 5 accepted lab candidates with E4 evidence | in progress (lab 4.68; A5 done; A1-A4 open) |
-| H4 | ACE: first GitHub runs, ACE-3 heuristic-planner baseline, ACE-4 held-out task family | `Cognitive_Lab` | improvement on a held-out family without leakage | in progress (ACE 0.11; plan B1-B4) |
-| H5 | ACE-5 shadow only: compare Brier calibration of ACE with `outcome_predictor.py` on the H1 archive; read interfaces of `prediction.py`, `planner.py`, `evidence.py` first | ACE reads prod | measurable value and owner approval | not started |
+| H4 | ACE: first GitHub runs, ACE-3 heuristic-planner baseline, ACE-4 held-out task family | `Cognitive_Lab` | improvement on a held-out family without leakage | in progress (ACE 0.17; B1-B3 done) |
+| H5 | ACE-5 shadow only: compare Brier calibration of ACE with `outcome_predictor.py` on the H1 archive; read interfaces of `prediction.py`, `planner.py`, `evidence.py` first | ACE reads prod | measurable value and owner approval | measured (ACE 0.14, B4); not used |
 | H6 | D-6 live activation: separate explicit owner decision after H3 (5 accepted lab candidates, no 48-h regression) | prod | all above | not started |
 Plan: `docs/EVOLUTION_LAUNCH_PLAN.md`. Parked unchanged: Wave E (owner signatures G3-G7), Wave F (Q residuals), TRACE T3-T8. ACE has proved the mechanism only on six synthetic tasks; production must not depend on it.
 

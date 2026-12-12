@@ -30,12 +30,12 @@ AETHER development progress is reported as remaining tasks and evidence-based ve
 
 ## Status at a glance
 
-State as of **4.62.0** (2026-12-12). Product patches A–P are complete; Q is partial. GROUND G0–G2 are done; G3–G7 are in progress and their acceptance gates are open. TRACE T0–T2 are in progress; T3–T8 are not started. Autonomous source evolution is disabled (`evolution_enabled=false`) and G5 is shadow. T2-04+ residual safety work is decomposed into nine read-only scenarios. Controlled test evolution runs up to 250 attempts (usage: `aether/state/test_evolution_trial.json`). Status, run ids and open work: [NEXT.md](../NEXT.md) (Wave H is the current plan); releases: [CHANGELOG.md](../CHANGELOG.md).
+State as of **4.63.0** (2026-12-12). Product patches A–P are complete; Q is partial. GROUND G0–G2 are done; G3–G7 are in progress and their acceptance gates are open. TRACE T0–T2 are in progress; T3–T8 are not started. Autonomous source evolution is disabled (`evolution_enabled=false`) and G5 is shadow. T2-04+ residual safety work is decomposed into nine read-only scenarios. Controlled test evolution runs up to 250 attempts (usage: `aether/state/test_evolution_trial.json`). Status, run ids and open work: [NEXT.md](../NEXT.md) (Wave H is the current plan); releases: [CHANGELOG.md](../CHANGELOG.md).
 
 
 | Area | Status | Next evidence / gate |
 |---|---|---|
-| What is the product version? | **4.62.0** | CI run ids for each release are in CHANGELOG.md and NEXT.md; a version is verified only when named exact-SHA runs are recorded there |
+| What is the product version? | **4.63.0** | CI run ids for each release are in CHANGELOG.md and NEXT.md; a version is verified only when named exact-SHA runs are recorded there |
 | Product | A–P done; Q partial | Continue only approved Q residuals and maintenance |
 | GROUND G2–G4 | In progress | G3 accelerated 7/7 shadow checks passed (latest run 48490179256); seven signed scenario iterations remain. pinned-runner G4 run 48518198484 passed all eight metric calibrations and same-code controls at unchanged `max_cv=0.10`. Details: NEXT.md. |
 | G5-06/07 | Implementation delivered; iteration acceptance open | Exact-SHA sleep acceptance 48490837769 completed G5 evidence and read-only comparisons; owner reference remains null, eight independent shadow scenario iterations still gate activation; mode stays shadow |
@@ -484,6 +484,7 @@ One line per release, oldest first. Details are in the patch records above and t
 | 4.6.0 | Two-stage T2-03 gate (admission PSI 0.30, publication PSI 0.15 with E4), per-attempt phase …|
 | 4.61.0 | Evolution launch plan (docs) | Exact-SHA Actions verification pending |
 | 4.62.0 | Launch-plan answers (docs) | Exact-SHA Actions verification pending |
+| 4.63.0 | ACE B1-B4, lab A1 (docs) | Exact-SHA Actions verification pending |
 | 4.60.0 | Owner report format rule (docs) | Exact-SHA Actions verification pending |
 | 4.59.0 | Attempt ceiling 300 | check pending |
 | 4.58.0 | EV-11 predictor selection, test lane | check pending |
@@ -523,21 +524,7 @@ One line per release, oldest first. Details are in the patch records above and t
 | 4.24.0 | B1: E4 producer on real sandbox trees in the test lane (shadow) | Exact-SHA Actions verification pending |
 | 4.23.0 | EV-02 test-lane admission prefilter; G4 seeded-control noise fix | Exact-SHA Actions verification pending |
 | 4.22.0 | ROADMAP and NEXT condensed (originals in archive/) | Exact-SHA Actions verification pending |
-| 4.21.0 | Evidence commit keeps memory.db only every 10th attempt | Exact-SHA Actions verification pending |
-| 4.20.0 | Maximum documentation condensation; originals moved to archive/ | Exact-SHA Actions verification pending |
-| 4.19.0 | Documentation optimization: map, budgets, dead docs removed | Exact-SHA Actions verification …|
-| 4.18.0 | Correct model availability: only the two Flash-Lite models (CG-10 reverted) | Exact-SHA Actions …|
-| 4.17.0 | Stronger deep_model for candidate generation (CG-10) | Exact-SHA Actions verification pending |
-| 4.16.0 | Record attempt 63 and the session's execution-ledger status (documentation only) | Exact-SHA …|
-| 4.15.0 | Shadow admission forecast for controlled evolution targets (EV-01) | Exact-SHA Actions …|
-| 4.14.0 | Capability-suite fixtures write files in bounded batches so the suite passes under the sandbox …|
-| 4.13.0 | Keep the sandbox result line within the sandbox output caps | Exact-SHA Actions verification …|
-| 4.12.0 | Run the capability suite inside the evolution sandbox before remote checks | Exact-SHA Actions …|
-| 4.11.0 | Repin Node 20 actions to reviewed Node 24 releases (WF-02); keep T2-03 rejection numbers in the …|
-| 4.10.0 | CG-09 E4 evidence producer (interleaved A/B/A' runs, noise floor, exact sign tests), shadow only …|
-| 4.9.0 | Correct the WF-01 fix: route job skips the attempt for pushes on sleep paths and the lock is …|
-| 4.8.0 | Chain controlled test evolution after Aether sleep for pushes on sleep paths so the shared …|
-| 4.7.0 | Ledger-status mapping, canonical TypeScript formatting plus sandbox format gate, test-ref …|
+| 4.7.0-4.21.0 | Candidate-lane hardening, E4 producer, sandbox and workflow fixes, documentation condensation (details: CHANGELOG, archive) | Exact-SHA Actions verification pending |
 
 Releases 0.1.0 to 3.1.71: see `archive/CHANGELOG_to_4.18_arch.md` and `archive/docs/ROADMAP_pre_4.22_arch.md`.
 

@@ -1,6 +1,6 @@
 {
   "name": "reverse-compact",
-  "version": "4.62.0",
+  "version": "4.63.0",
   "private": false,
   "description": "Local analysis, profiling, benchmarking and evidence core with CLI and MCP; sourced Windows/Linux/Mac/Android compatibility knowledge and Aether readiness tooling (4.0 release line).",
   "type": "module",
