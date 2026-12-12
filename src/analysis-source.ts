@@ -1,4 +1,4 @@
-import { glob, readFile, lstat, open } from 'node:fs/promises';
+import { glob, readFile, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { result } from './core-types.js';
 import { fileEvidence } from './core-util.js';
@@ -126,6 +126,7 @@ function extractImports(code: string, ext: string): string[] {
 export async function analyzeSource(root: string) {
     const base = path.resolve(root);
     const files: string[] = [];
+    const sizes = new Map<string, number>();
     let bytes = 0;
     const candidates = (async function* () {
         for await (const p of glob('**/*', { cwd: base }))
@@ -152,6 +153,7 @@ export async function analyzeSource(root: string) {
             if (!st.isFile())
                 continue;
             bytes += st.size;
+            sizes.set(f, st.size);
             files.push(f);
         }
         catch { /* vanished */ }
@@ -163,19 +165,11 @@ export async function analyzeSource(root: string) {
         const x = path.extname(f) || '<none>';
         extCount[x] = (extCount[x] ?? 0) + 1;
         try {
-            const fh = await open(f, 'r');
-            let t: string;
-            try {
-                const st = await fh.stat();
-                if (st.size > MAX_FILE_BYTES) {
-                    skipped++;
-                    continue;
-                }
-                t = await fh.readFile('utf8');
+            if ((sizes.get(f) ?? 0) > MAX_FILE_BYTES) {
+                skipped++;
+                continue;
             }
-            finally {
-                await fh.close();
-            }
+            const t = await readFile(f, 'utf8');
             lines += t.split(/\r?\n/).length;
             const cleaned = blankCommentsOnly(t, x);
             for (const pkg of extractImports(cleaned, x)) {
